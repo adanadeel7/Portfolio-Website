@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 
-type Theme = "dark" | "light";
+export type Theme = "dark" | "light" | "adan";
 
 interface ThemeContextType {
   theme: Theme;
@@ -19,12 +19,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Read saved theme from localStorage or system preference
     const savedTheme = localStorage.getItem("portfolio-theme") as Theme | null;
-    if (savedTheme === "light" || savedTheme === "dark") {
+    if (savedTheme === "light" || savedTheme === "dark" || savedTheme === "adan") {
       setThemeState(savedTheme);
       applyTheme(savedTheme);
     } else {
       const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const initialTheme: Theme = prefersDark ? "dark" : "dark"; // Default to dark aesthetic
+      const initialTheme: Theme = prefersDark ? "dark" : "dark";
       setThemeState(initialTheme);
       applyTheme(initialTheme);
     }
@@ -33,12 +33,15 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const applyTheme = (newTheme: Theme) => {
     const root = document.documentElement;
-    if (newTheme === "dark") {
-      root.classList.add("dark");
+    if (newTheme === "adan") {
+      root.classList.add("dark", "adan-theme");
       root.classList.remove("light");
+    } else if (newTheme === "dark") {
+      root.classList.add("dark");
+      root.classList.remove("light", "adan-theme");
     } else {
       root.classList.add("light");
-      root.classList.remove("dark");
+      root.classList.remove("dark", "adan-theme");
     }
   };
 
@@ -49,7 +52,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   };
 
   const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
+    // Cycle: dark -> light -> adan -> dark
+    const nextTheme: Theme =
+      theme === "dark" ? "light" : theme === "light" ? "adan" : "dark";
     setTheme(nextTheme);
   };
 

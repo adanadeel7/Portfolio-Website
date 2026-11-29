@@ -8,7 +8,8 @@ export default function ThreeCursor() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { theme } = useTheme();
-  const isDark = theme === "dark";
+  const isDark = theme === "dark" || theme === "adan";
+  const isAdan = theme === "adan";
 
   useEffect(() => {
     // Only run on desktop / pointer-fine devices
@@ -60,11 +61,11 @@ export default function ThreeCursor() {
     scene.add(auraGroup);
     scene.add(coreGroup);
 
-    // Luminous white follow-through palette requested by user
-    const primaryColor = isDark ? 0xffffff : 0x18181b; // Pure Luminous White in dark mode
-    const secondaryColor = isDark ? 0xf4f4f5 : 0x27272a; // White / Crisp Silver
-    const accentColor = isDark ? 0xe4e4e7 : 0x52525b; // Soft Silver White
-    const coreColor = isDark ? 0xffffff : 0x09090b;
+    // Luminous palette: Gold stardust in Adan's theme, crisp white in dark mode
+    const primaryColor = isAdan ? 0xf59e0b : isDark ? 0xffffff : 0x18181b;
+    const secondaryColor = isAdan ? 0xfbbf24 : isDark ? 0xf4f4f5 : 0x27272a;
+    const accentColor = isAdan ? 0xd97706 : isDark ? 0xe4e4e7 : 0x52525b;
+    const coreColor = isAdan ? 0xfffbeb : isDark ? 0xffffff : 0x09090b;
 
     // A. Instant Core Precision Dot (Zero perceived lag)
     const coreGeo = new THREE.SphereGeometry(2.5, 16, 16);

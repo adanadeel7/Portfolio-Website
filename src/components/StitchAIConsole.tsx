@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate } from "framer-motion";
 import { PERSONAL_INFO, PROJECTS, TECH_SKILLS, EXPERIENCE } from "@/data/portfolioData";
+import { Theme } from "@/context/ThemeContext";
 import {
   Send,
   Sparkles,
@@ -17,7 +18,7 @@ import {
 } from "lucide-react";
 
 interface StitchAIConsoleProps {
-  theme?: "dark" | "light";
+  theme?: Theme;
   onThemeToggle?: () => void;
   showFullHeader?: boolean;
 }
@@ -35,7 +36,8 @@ export default function StitchAIConsole({
   onThemeToggle,
   showFullHeader = true,
 }: StitchAIConsoleProps) {
-  const isDark = theme === "dark";
+  const isDark = theme === "dark" || theme === "adan";
+  const isAdan = theme === "adan";
   const [inputVal, setInputVal] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [activePromptLabel, setActivePromptLabel] = useState<string | null>(null);
