@@ -60,18 +60,18 @@ export default function ThreeCursor() {
     scene.add(auraGroup);
     scene.add(coreGroup);
 
-    // Dynamic colors based on theme
-    const primaryColor = isDark ? 0xa855f7 : 0x7c3aed; // Violet / Purple
-    const secondaryColor = isDark ? 0xec4899 : 0xdb2777; // Pink / Fuchsia
-    const accentColor = isDark ? 0x38bdf8 : 0x2563eb; // Cyan / Blue
-    const coreColor = isDark ? 0xffffff : 0x0f172a;
+    // Luminous white follow-through palette requested by user
+    const primaryColor = isDark ? 0xffffff : 0x18181b; // Pure Luminous White in dark mode
+    const secondaryColor = isDark ? 0xf4f4f5 : 0x27272a; // White / Crisp Silver
+    const accentColor = isDark ? 0xe4e4e7 : 0x52525b; // Soft Silver White
+    const coreColor = isDark ? 0xffffff : 0x09090b;
 
     // A. Instant Core Precision Dot (Zero perceived lag)
     const coreGeo = new THREE.SphereGeometry(2.5, 16, 16);
     const coreMat = new THREE.MeshBasicMaterial({
       color: coreColor,
       transparent: true,
-      opacity: 0.95,
+      opacity: 0.98,
     });
     const coreDot = new THREE.Mesh(coreGeo, coreMat);
     coreGroup.add(coreDot);
@@ -81,7 +81,7 @@ export default function ThreeCursor() {
     const outerMat = new THREE.MeshBasicMaterial({
       color: primaryColor,
       transparent: true,
-      opacity: 0.8,
+      opacity: 0.85,
       wireframe: false,
     });
     const outerRing = new THREE.Mesh(outerGeo, outerMat);
@@ -92,21 +92,21 @@ export default function ThreeCursor() {
     const innerMat = new THREE.MeshBasicMaterial({
       color: secondaryColor,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.9,
       wireframe: false,
     });
     const innerRing = new THREE.Mesh(innerGeo, innerMat);
     auraGroup.add(innerRing);
 
-    // D. Lightweight Trailing Stardust Ribbon (16 particles for max 120fps smoothness)
-    const TRAIL_COUNT = 16;
+    // D. Luminous White Trailing Stardust Ribbon (White follow-through)
+    const TRAIL_COUNT = 20;
     const trailPositions: { x: number; y: number }[] = [];
     for (let i = 0; i < TRAIL_COUNT; i++) {
       trailPositions.push({ x: 0, y: 0 });
     }
 
     const trailMeshes: THREE.Mesh[] = [];
-    const trailGeo = new THREE.SphereGeometry(1.6, 8, 8);
+    const trailGeo = new THREE.SphereGeometry(1.8, 8, 8);
 
     for (let i = 0; i < TRAIL_COUNT; i++) {
       const progress = i / TRAIL_COUNT;
@@ -117,7 +117,7 @@ export default function ThreeCursor() {
       const trailMat = new THREE.MeshBasicMaterial({
         color: col,
         transparent: true,
-        opacity: Math.max(0, 0.7 * (1 - progress)),
+        opacity: Math.max(0, 0.85 * (1 - progress)),
       });
       const tMesh = new THREE.Mesh(trailGeo, trailMat);
       scene.add(tMesh);

@@ -173,10 +173,10 @@ export default function StitchAIConsole({
       label: "About me",
       icon: <User size={13} />,
       query: "Who is Adan Adeel and what is his background?",
-      answer: `Adan Adeel is an AI Engineer and Full-Stack Developer with 1+ year of freelance engineering experience. Currently pursuing his Bachelor of Science in Computer Science in Pakistan (Class of 2029).
+      answer: `Adan Adeel is a Computer Science undergraduate (Class of 2029) and self-driven fresher developer based in Pakistan.
 
-Adan bridges modern web applications (MERN stack, real-time WebSockets, PostgreSQL) with Artificial Intelligence engineering and resilient DevOps pipelines. Over the past year, he has shipped production SaaS tools, collaborative workspaces, educational LMS platforms, and video discovery apps. He is dedicated to creating high-performance, intelligent software architectures.`,
-      badges: ["AI Engineer", "Full-Stack Dev", "1+ Yr Freelance", "Pakistan (UTC+5)", "Class of 2029"],
+Rather than sticking to basic tutorials, Adan learns by tackling real engineering challenges: from building live multi-language in-browser execution in HyperCode to solving high-school exam preparation headaches with Question Bank. He is actively expanding his skills across modern Full-Stack engineering (Next.js, Node.js, WebSockets, PostgreSQL), practical AI, and Docker containerization/DevOps.`,
+      badges: ["CS Student", "Full-Stack Dev", "Fresher Builder", "Pakistan (UTC+5)", "Class of 2029"],
       links: [
         { label: "LinkedIn Profile", href: PERSONAL_INFO.linkedin },
         { label: "GitHub Profile", href: PERSONAL_INFO.github },
@@ -186,21 +186,20 @@ Adan bridges modern web applications (MERN stack, real-time WebSockets, PostgreS
       label: "Skills",
       icon: <Code2 size={13} />,
       query: "What technologies and skills do you excel at?",
-      answer: `Adan's core technical stack and competencies:
+      answer: `Adan's core technical competencies and learning roadmap:
 
 • Frontend: React.js, Next.js, Tailwind CSS, TypeScript, Framer Motion
 • Backend & Real-time: Node.js, Express, WebSockets (Socket.io), REST APIs
 • Databases: MongoDB (Mongoose), PostgreSQL (Prisma ORM)
-• AI & Languages: Python, AI Engineering fundamentals, C++
-• DevOps & Tooling: Docker, Git & GitHub, CI/CD basics`,
+• DevOps & Systems (In-Progress): Docker, Containerization, Linux, Git & GitHub
+• Future Focus: AI Engineering, Forward-Deployed Systems & Model Integrations`,
       badges: [
         "React & Next.js",
         "Node.js & Express",
         "WebSockets",
         "PostgreSQL & Prisma",
         "MongoDB",
-        "Python & AI",
-        "Docker",
+        "Docker (Learning)",
         "TypeScript",
       ],
       links: [
@@ -211,14 +210,14 @@ Adan bridges modern web applications (MERN stack, real-time WebSockets, PostgreS
       label: "Contact",
       icon: <Mail size={13} />,
       query: "How can I contact Adan or collaborate?",
-      answer: `You can reach Adan directly for full-stack contracts, AI engineering internships, or engineering collaborations:
+      answer: `You can reach Adan directly for junior full-stack roles, AI engineering internships, or engineering collaborations:
 
 • Email: adanadeel903@gmail.com
 • Location: Pakistan (PKT / UTC+5)
 • GitHub: github.com/adanadeel7
 • LinkedIn: linkedin.com/in/adanadeel
 • Twitter/X: @adancode`,
-      badges: ["Open for Work", "Pakistan (PKT / UTC+5)", "Fast Response"],
+      badges: ["Seeking Junior Roles", "Pakistan (PKT / UTC+5)", "Fast Response"],
       links: [
         { label: "Email Directly", href: `mailto:${PERSONAL_INFO.email}` },
         { label: "GitHub Profile", href: PERSONAL_INFO.github },
@@ -230,8 +229,8 @@ Adan bridges modern web applications (MERN stack, real-time WebSockets, PostgreS
       label: "Resume",
       icon: <FileText size={13} />,
       query: "Can I view or download Adan's resume?",
-      answer: `Adan Adeel's resume highlights his 1+ year of freelance full-stack engineering, production projects (HyperCode, Equinox, CraveReels, Question Bank, EduPulse LMS), complete technology stack (MERN, PostgreSQL, WebSockets, Python, Docker), and Computer Science degree coursework.`,
-      badges: ["Resume Ready", "Full-Stack & AI", "PDF Document"],
+      answer: `Adan Adeel's resume details his Computer Science degree coursework, core hands-on production projects (HyperCode, Question Bank, Equinox, CraveReels, EduPulse LMS), and full-stack & DevOps technical toolkit.`,
+      badges: ["Resume Ready", "Junior Engineer", "PDF Document"],
       links: [
         { label: "Download Resume (PDF)", href: "/resume.pdf" },
         { label: "Request via Email", href: `mailto:${PERSONAL_INFO.email}?subject=Resume%20Request%20-%20Adan%20Adeel` },
@@ -520,66 +519,50 @@ Key engineering highlights of Equinox:
                 />
               </motion.div>
 
-              {/* Speaking voice ripple when AI is answering */}
+              {/* Speaking voice ripple when responding */}
               {isTyping && (
                 <motion.span
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: [0.5, 0.9, 0], scale: [1, 1.35, 1.5] }}
                   transition={{ repeat: Infinity, duration: 1.2, ease: "easeOut" }}
-                  className="absolute inset-0 rounded-full border-2 border-purple-400/50 pointer-events-none"
+                  className="absolute inset-0 rounded-full border border-zinc-400/30 pointer-events-none"
                 />
               )}
             </motion.div>
           </motion.div>
         </div>
 
-        {/* Hero Headline with dual-color gradients */}
+        {/* Hero Headline with clean high-contrast typography */}
         <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight flex items-center justify-center flex-wrap gap-1.5 sm:gap-2.5">
-          <span className={isDark ? "text-slate-100" : "text-slate-800"}>Hi, I&apos;m</span>
-          <span
-            className={
-              isDark
-                ? "bg-gradient-to-r from-violet-400 via-purple-300 to-pink-400 bg-clip-text text-transparent"
-                : "bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent"
-            }
-          >
-            Adan
-          </span>
-          <span
-            className={
-              isDark
-                ? "bg-gradient-to-r from-pink-400 via-rose-300 to-fuchsia-400 bg-clip-text text-transparent"
-                : "bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent"
-            }
-          >
-            Adeel
-          </span>
+          <span className={isDark ? "text-zinc-400" : "text-zinc-500"}>Hi, I&apos;m</span>
+          <span className={isDark ? "text-white" : "text-zinc-900"}>Adan</span>
+          <span className={isDark ? "text-zinc-200" : "text-zinc-800"}>Adeel</span>
         </h1>
 
         <p
           className={`mt-2 text-xs sm:text-sm font-medium tracking-wide uppercase ${
-            isDark ? "text-purple-300/80" : "text-purple-700/80"
+            isDark ? "text-zinc-400" : "text-zinc-600"
           }`}
         >
-          AI Engineer &amp; Full-Stack Developer
+          Full-Stack Developer &amp; Systems Engineer
         </p>
       </section>
 
-      {/* AI Interactive Chat Console Card in Glassmorphism */}
+      {/* Engineering Console Card in Refined Obsidian/Zinc */}
       <section className="w-full max-w-3xl" data-purpose="interactive-chat-card">
         <div
-          className={`relative w-full rounded-3xl backdrop-blur-2xl transition-all duration-300 overflow-hidden flex flex-col min-h-[380px] sm:min-h-[420px] ${
+          className={`relative w-full rounded-2xl sm:rounded-3xl backdrop-blur-2xl transition-all duration-300 overflow-hidden flex flex-col min-h-[380px] sm:min-h-[420px] ${
             isDark
-              ? "bg-[#161126]/85 border border-white/10 shadow-2xl ring-1 ring-white/5 text-slate-100"
-              : "bg-white/80 border border-slate-200/90 shadow-xl ring-1 ring-slate-900/5 text-slate-800"
+              ? "bg-[#121215]/95 border border-zinc-800/80 shadow-2xl ring-1 ring-white/5 text-zinc-100"
+              : "bg-white/95 border border-zinc-200 shadow-xl ring-1 ring-black/5 text-zinc-800"
           }`}
         >
           {/* Subtle radial spotlight inside the card */}
           <div
             className={`absolute inset-0 pointer-events-none ${
               isDark
-                ? "bg-[radial-gradient(ellipse_at_top,_rgba(168,85,247,0.15),transparent_65%)]"
-                : "bg-[radial-gradient(ellipse_at_top,_rgba(147,197,253,0.3),transparent_65%)]"
+                ? "bg-[radial-gradient(ellipse_at_top,_rgba(255,255,255,0.03),transparent_65%)]"
+                : "bg-[radial-gradient(ellipse_at_top,_rgba(0,0,0,0.02),transparent_65%)]"
             }`}
           />
 
@@ -591,21 +574,23 @@ Key engineering highlights of Equinox:
             {messages.length === 0 ? (
               <div className="h-full flex-1 flex flex-col items-center justify-center text-center py-3 select-none w-full">
                 <div
-                  className={`w-11 h-11 rounded-full mb-2 flex items-center justify-center transition-colors ${
-                    isDark ? "bg-purple-900/30 text-purple-300" : "bg-purple-100 text-purple-600"
+                  className={`w-10 h-10 rounded-full mb-2 flex items-center justify-center border transition-colors ${
+                    isDark
+                      ? "bg-zinc-900 text-zinc-200 border-zinc-700"
+                      : "bg-zinc-100 text-zinc-800 border-zinc-300"
                   }`}
                 >
-                  <Sparkles size={20} className="animate-pulse" />
+                  <Sparkles size={18} />
                 </div>
                 <p
                   className={`text-base font-semibold tracking-wide ${
-                    isDark ? "text-slate-200" : "text-slate-800"
+                    isDark ? "text-zinc-200" : "text-zinc-800"
                   }`}
                 >
-                  Ask me anything about Adan...
+                  Explore Adan&apos;s Engineering &amp; Architecture
                 </p>
-                <p className={`text-xs mt-0.5 mb-3 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
-                  Try one of these deep-dive questions or pick a topic below:
+                <p className={`text-xs mt-0.5 mb-3 ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                  Select a deep-dive topic or explore credentials below:
                 </p>
 
                 {/* 4 Deep Dive Questions Grid */}
@@ -622,16 +607,16 @@ Key engineering highlights of Equinox:
                           : "cursor-pointer"
                       } ${
                         isDark
-                          ? "bg-white/[0.03] hover:bg-white/[0.08] border-white/5 hover:border-purple-400/40 text-slate-300 hover:text-white"
-                          : "bg-white hover:bg-purple-50/60 border-slate-200 hover:border-purple-300 text-slate-700 hover:text-slate-900 shadow-xs"
+                          ? "bg-zinc-900/50 hover:bg-zinc-800/80 border-zinc-800/90 hover:border-zinc-700 text-zinc-300 hover:text-white"
+                          : "bg-zinc-50 hover:bg-zinc-100 border-zinc-200 hover:border-zinc-300 text-zinc-700 hover:text-zinc-900 shadow-xs"
                       }`}
                     >
-                      <div className="mt-0.5 text-purple-400 group-hover:text-purple-300 shrink-0">
+                      <div className="mt-0.5 text-zinc-400 group-hover:text-zinc-200 shrink-0">
                         {q.icon}
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-semibold line-clamp-1">{q.shortLabel}</p>
-                        <p className={`text-[11px] line-clamp-1 mt-0.5 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+                        <p className={`text-[11px] line-clamp-1 mt-0.5 ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                           {q.question}
                         </p>
                       </div>
@@ -651,11 +636,11 @@ Key engineering highlights of Equinox:
                     className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line ${
                       msg.sender === "user"
                         ? isDark
-                          ? "bg-purple-600 text-white shadow-md shadow-purple-900/40"
-                          : "bg-slate-900 text-white shadow-md"
+                          ? "bg-zinc-100 text-zinc-950 font-medium shadow-md"
+                          : "bg-zinc-900 text-white shadow-md"
                         : isDark
-                        ? "bg-white/[0.06] border border-white/10 text-slate-200 backdrop-blur-sm"
-                        : "bg-slate-100 border border-slate-200/80 text-slate-800"
+                        ? "bg-zinc-900/70 border border-zinc-800 text-zinc-200 backdrop-blur-sm"
+                        : "bg-zinc-100 border border-zinc-200 text-zinc-800"
                     }`}
                   >
                     <p>{msg.text}</p>
@@ -668,8 +653,8 @@ Key engineering highlights of Equinox:
                             key={i}
                             className={`text-[11px] font-mono px-2 py-0.5 rounded-full ${
                               isDark
-                                ? "bg-purple-500/20 text-purple-200 border border-purple-400/20"
-                                : "bg-purple-50 text-purple-700 border border-purple-200"
+                                ? "bg-zinc-800/80 text-zinc-300 border border-zinc-700"
+                                : "bg-zinc-200/80 text-zinc-800 border border-zinc-300"
                             }`}
                           >
                             {b}
@@ -680,17 +665,17 @@ Key engineering highlights of Equinox:
 
                     {/* Optional Action Links */}
                     {msg.links && msg.links.length > 0 && (
-                      <div className="flex flex-wrap gap-2 mt-3 pt-2 border-t border-white/10">
+                      <div className="flex flex-wrap gap-2 mt-3 pt-2 border-t border-zinc-800">
                         {msg.links.map((link, i) => (
                           <a
                             key={i}
                             href={link.href}
                             target={link.href.startsWith("http") ? "_blank" : undefined}
                             rel="noreferrer"
-                            className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg transition-colors ${
+                            className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors ${
                               isDark
-                                ? "bg-purple-900/50 hover:bg-purple-800 text-purple-200"
-                                : "bg-slate-200 hover:bg-slate-300 text-slate-900"
+                                ? "bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border-zinc-700"
+                                : "bg-zinc-200 hover:bg-zinc-300 text-zinc-900 border-zinc-300"
                             }`}
                           >
                             <span>{link.label}</span>
@@ -704,11 +689,11 @@ Key engineering highlights of Equinox:
               ))
             )}
 
-            {/* Typing Indicator */}
+            {/* Response Loading Indicator */}
             {isTyping && (
-              <div className="flex items-center gap-2 text-xs text-purple-400 font-mono animate-pulse">
-                <span className="w-2 h-2 rounded-full bg-purple-400 animate-bounce" />
-                <span>Adan AI is typing...</span>
+              <div className="flex items-center gap-2 text-xs text-zinc-400 font-mono animate-pulse">
+                <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 animate-bounce" />
+                <span>Compiling response...</span>
               </div>
             )}
           </div>
@@ -729,26 +714,26 @@ Key engineering highlights of Equinox:
                       isTyping
                         ? isActive
                           ? isDark
-                            ? "bg-purple-600/90 text-white border border-purple-400 cursor-wait shadow-md"
-                            : "bg-slate-900 text-white border border-slate-900 cursor-wait shadow-md"
+                            ? "bg-zinc-100 text-zinc-900 border border-zinc-200 cursor-wait shadow-md"
+                            : "bg-zinc-900 text-white border border-zinc-900 cursor-wait shadow-md"
                           : "opacity-35 cursor-not-allowed pointer-events-none border border-transparent"
                         : "cursor-pointer active:scale-95"
                     } ${
                       !isTyping && isActive
                         ? isDark
-                          ? "bg-purple-600 text-white border border-purple-400 shadow-md shadow-purple-900/50"
-                          : "bg-slate-900 text-white border border-slate-900 shadow-md"
+                          ? "bg-zinc-100 text-zinc-900 border border-white shadow-md"
+                          : "bg-zinc-900 text-white border border-zinc-900 shadow-md"
                         : !isTyping && isDark
-                        ? "bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 hover:text-white border border-white/10 hover:border-purple-400/40"
+                        ? "bg-zinc-900/60 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 hover:border-zinc-700"
                         : !isTyping
-                        ? "bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-200"
+                        ? "bg-zinc-100 hover:bg-zinc-200 text-zinc-700 hover:text-zinc-900 border border-zinc-200"
                         : ""
                     }`}
                   >
                     {pq.icon}
                     <span>{pq.label}</span>
                     {isTyping && isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping ml-0.5" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-zinc-900 animate-ping ml-0.5" />
                     )}
                   </button>
                 );
@@ -769,15 +754,15 @@ Key engineering highlights of Equinox:
                   onChange={(e) => setInputVal(e.target.value)}
                   placeholder={
                     isTyping
-                      ? "Adan is responding, please wait..."
-                      : "Ask anything about Adan..."
+                      ? "Compiling response, please wait..."
+                      : "Ask anything about Adan's engineering..."
                   }
                   className={`w-full pl-4 sm:pl-5 pr-10 sm:pr-12 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm md:text-base outline-none transition-all duration-200 shadow-inner ${
                     isTyping ? "opacity-50 cursor-not-allowed" : ""
                   } ${
                     isDark
-                      ? "bg-black/40 hover:bg-black/50 focus:bg-black/60 text-slate-100 placeholder-slate-500 border border-white/10 focus:border-purple-400/80 focus:ring-2 focus:ring-purple-500/20"
-                      : "bg-white hover:bg-slate-50 focus:bg-white text-slate-900 placeholder-slate-400 border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-600/20"
+                      ? "bg-zinc-950/80 hover:bg-zinc-950 focus:bg-zinc-950 text-zinc-100 placeholder-zinc-500 border border-zinc-800 focus:border-zinc-600 focus:ring-1 focus:ring-zinc-600"
+                      : "bg-white hover:bg-zinc-50 focus:bg-white text-zinc-900 placeholder-zinc-400 border border-zinc-300 focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
                   }`}
                 />
                 <button
@@ -790,8 +775,8 @@ Key engineering highlights of Equinox:
                       : "cursor-pointer"
                   } ${
                     isDark
-                      ? "bg-white/10 hover:bg-purple-600 text-slate-200 hover:text-white"
-                      : "bg-slate-900 hover:bg-purple-600 text-white"
+                      ? "bg-zinc-100 hover:bg-white text-zinc-900"
+                      : "bg-zinc-900 hover:bg-black text-white"
                   }`}
                 >
                   <Send size={13} />
