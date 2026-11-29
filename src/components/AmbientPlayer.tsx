@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Play, Pause, Volume2, VolumeX, Sparkles, Video, VideoOff, Crown, Disc3 } from "lucide-react";
+import { Play, Pause, Volume2, VolumeX, Sparkles, Disc3 } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
 
 export default function AmbientPlayer() {
@@ -12,7 +12,6 @@ export default function AmbientPlayer() {
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(0.5);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [showVideo, setShowVideo] = useState(false);
 
   // Web Audio refs for Generative Ambient Lofi
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -118,7 +117,7 @@ export default function AmbientPlayer() {
     if (isAdanTheme) {
       stopAmbientAudio();
       setIsPlaying(true);
-      // Command YouTube iframe to play
+      // Command YouTube iframe audio stream to play
       if (iframeRef.current && iframeRef.current.contentWindow) {
         iframeRef.current.contentWindow.postMessage(
           JSON.stringify({ event: "command", func: "playVideo", args: [] }),
@@ -156,9 +155,7 @@ export default function AmbientPlayer() {
     if (isAdanTheme) {
       stopAmbientAudio();
       setIsPlaying(true);
-      setShowVideo(true); // Auto-surface video preview on Adan's theme
     } else {
-      setShowVideo(false);
       if (isPlaying) {
         startAmbientAudio();
       }
@@ -254,39 +251,8 @@ export default function AmbientPlayer() {
 
   return (
     <div className="fixed bottom-5 right-5 z-40 select-none flex flex-col items-end gap-2.5">
-      {/* Mini Floating Video Player for 52 Bars by Karan Aujla */}
-      {isAdanTheme && showVideo && (
-        <div className="w-72 sm:w-80 rounded-2xl overflow-hidden border border-amber-500/50 shadow-2xl shadow-amber-950/60 bg-black backdrop-blur-xl animate-in slide-in-from-bottom-3 duration-200">
-          <div className="flex items-center justify-between px-3 py-1.5 bg-gradient-to-r from-amber-950 to-zinc-950 border-b border-amber-500/30 text-amber-300 text-xs font-mono">
-            <span className="flex items-center gap-1.5 font-bold">
-              <Crown size={12} className="text-amber-400" />
-              <span>52 Bars • Karan Aujla</span>
-            </span>
-            <button
-              onClick={() => setShowVideo(false)}
-              className="text-zinc-400 hover:text-white p-0.5 cursor-pointer"
-              title="Hide Video"
-            >
-              <VideoOff size={13} />
-            </button>
-          </div>
-          <div className="relative aspect-video w-full bg-black">
-            <iframe
-              ref={iframeRef}
-              src={`https://www.youtube-nocookie.com/embed/4DfVxVeqk2o?enablejsapi=1&autoplay=${
-                isPlaying ? 1 : 0
-              }&mute=${isMuted ? 1 : 0}&playsinline=1&controls=1&modestbranding=1&rel=0`}
-              title="52 Bars - Karan Aujla"
-              className="w-full h-full border-0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        </div>
-      )}
-
-      {/* Hidden background player for 52 Bars if video is closed */}
-      {isAdanTheme && !showVideo && (
+      {/* Hidden background audio stream for 52 Bars by Karan Aujla (Audio-Only) */}
+      {isAdanTheme && (
         <div className="hidden" aria-hidden="true">
           <iframe
             ref={iframeRef}
@@ -322,7 +288,7 @@ export default function AmbientPlayer() {
             isPlaying
               ? "Pause Audio"
               : isAdanTheme
-              ? "Play 52 Bars by Karan Aujla"
+              ? "Play 52 Bars by Karan Aujla (Audio Only)"
               : "Play Generative Ambient Lofi"
           }
           aria-label={isPlaying ? "Pause Music" : "Play Music"}
@@ -392,7 +358,7 @@ export default function AmbientPlayer() {
               {isAdanTheme ? (
                 <>
                   <Disc3 size={9} className="text-amber-400 animate-spin" />
-                  <span>Karan Aujla • Ikky</span>
+                  <span>Karan Aujla • Audio Only</span>
                 </>
               ) : (
                 <>
@@ -403,19 +369,6 @@ export default function AmbientPlayer() {
             </p>
           </div>
         </div>
-
-        {/* Video Toggle for 52 Bars */}
-        {isAdanTheme && (
-          <button
-            onClick={() => setShowVideo(!showVideo)}
-            className={`p-1 rounded-md transition-colors cursor-pointer ${
-              showVideo ? "text-amber-300 bg-amber-950/60" : "text-zinc-400 hover:text-amber-300"
-            }`}
-            title={showVideo ? "Hide Video Window" : "Watch 52 Bars Video"}
-          >
-            {showVideo ? <VideoOff size={13} /> : <Video size={13} />}
-          </button>
-        )}
 
         {/* Mute Button */}
         <button
