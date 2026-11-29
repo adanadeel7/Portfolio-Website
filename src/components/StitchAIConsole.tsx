@@ -586,7 +586,7 @@ Key engineering highlights of Equinox:
             <div className="relative z-10 flex items-center justify-between px-4 py-2 bg-gradient-to-r from-amber-950 via-zinc-950 to-amber-950 border-b border-amber-500/35 text-amber-300 text-xs font-mono">
               <span className="flex items-center gap-2 font-bold tracking-wide">
                 <Crown size={13} className="text-amber-400 animate-pulse" />
-                <span>ADAN&apos;S SIGNATURE CONSOLE • 52 BARS MODE</span>
+                <span>ADAN&apos;S SIGNATURE CONSOLE</span>
               </span>
               <span className="text-[10px] text-amber-300 font-mono px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 uppercase">
                 ACTIVE

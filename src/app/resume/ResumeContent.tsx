@@ -52,7 +52,7 @@ export default function ResumeContent() {
               <span>OFFICIAL DOSSIER • ADAN ADEEL [CLASS OF 2029]</span>
             </span>
             <span className="text-[10px] text-amber-300 font-mono px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 uppercase">
-              52 BARS MODE
+              VERIFIED
             </span>
           </div>
         )}
