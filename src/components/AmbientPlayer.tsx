@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Play, Pause, Volume2, VolumeX, Sparkles, Disc3 } from "lucide-react";
+import { Play, Pause, Volume2, VolumeX, Sparkles, Disc3, Crown, Repeat } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
 
 export default function AmbientPlayer() {
@@ -117,7 +117,6 @@ export default function AmbientPlayer() {
     if (isAdanTheme) {
       stopAmbientAudio();
       setIsPlaying(true);
-      // Command YouTube iframe audio stream to play
       if (iframeRef.current && iframeRef.current.contentWindow) {
         iframeRef.current.contentWindow.postMessage(
           JSON.stringify({ event: "command", func: "playVideo", args: [] }),
@@ -162,6 +161,33 @@ export default function AmbientPlayer() {
     }
   }, [isAdanTheme, isPlaying, startAmbientAudio, stopAmbientAudio]);
 
+  // Handle YouTube loop & messages to ensure continuous replay
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      try {
+        const data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        // YT state 0 is ENDED -> auto seek to 0 and play again
+        if (data && (data.event === "onStateChange" && data.info === 0)) {
+          if (iframeRef.current && iframeRef.current.contentWindow) {
+            iframeRef.current.contentWindow.postMessage(
+              JSON.stringify({ event: "command", func: "seekTo", args: [0, true] }),
+              "*"
+            );
+            iframeRef.current.contentWindow.postMessage(
+              JSON.stringify({ event: "command", func: "playVideo", args: [] }),
+              "*"
+            );
+          }
+        }
+      } catch {
+        // non-JSON message, ignore
+      }
+    };
+
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, []);
+
   // Autoplay on first user interaction anywhere on the website
   useEffect(() => {
     let triggered = false;
@@ -184,7 +210,6 @@ export default function AmbientPlayer() {
     window.addEventListener("scroll", handleFirstInteraction, { once: true });
     window.addEventListener("touchstart", handleFirstInteraction, { once: true });
 
-    // Also attempt immediate launch (if browser autoplay policy allows)
     playTrack();
 
     return () => {
@@ -250,17 +275,31 @@ export default function AmbientPlayer() {
   }, []);
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 select-none flex flex-col items-end gap-2.5">
-      {/* Hidden background audio stream for 52 Bars by Karan Aujla (Audio-Only) */}
+    <div className="fixed bottom-5 right-5 z-40 select-none flex flex-col items-end gap-2">
+      {/* Hidden background audio stream for 52 Bars by Karan Aujla (Looping Continuous Audio-Only) */}
       {isAdanTheme && (
         <div className="hidden" aria-hidden="true">
           <iframe
             ref={iframeRef}
             src={`https://www.youtube-nocookie.com/embed/4DfVxVeqk2o?enablejsapi=1&autoplay=${
               isPlaying ? 1 : 0
-            }&mute=${isMuted ? 1 : 0}&playsinline=1`}
-            title="52 Bars Audio Stream"
+            }&mute=${isMuted ? 1 : 0}&playsinline=1&loop=1&playlist=4DfVxVeqk2o`}
+            title="52 Bars Looping Audio Stream"
           />
+        </div>
+      )}
+
+      {/* Signature Adan's Theme Header Mini-Bar above the dock (like the video player header) */}
+      {isAdanTheme && (
+        <div className="flex items-center justify-between gap-2.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-950 via-zinc-950 to-amber-950 border border-amber-500/40 text-amber-300 text-[10px] font-mono shadow-[0_0_15px_rgba(245,158,11,0.25)] animate-in slide-in-from-bottom-2 duration-300">
+          <span className="flex items-center gap-1.5 font-bold">
+            <Crown size={11} className="text-amber-400 animate-pulse" />
+            <span>52 BARS • KARAN AUJLA</span>
+          </span>
+          <span className="inline-flex items-center gap-1 text-[9px] uppercase font-mono px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+            <Repeat size={9} className="animate-spin text-amber-400" />
+            <span>Loop ON</span>
+          </span>
         </div>
       )}
 
@@ -288,7 +327,7 @@ export default function AmbientPlayer() {
             isPlaying
               ? "Pause Audio"
               : isAdanTheme
-              ? "Play 52 Bars by Karan Aujla (Audio Only)"
+              ? "Play 52 Bars by Karan Aujla (Looping)"
               : "Play Generative Ambient Lofi"
           }
           aria-label={isPlaying ? "Pause Music" : "Play Music"}
@@ -358,7 +397,7 @@ export default function AmbientPlayer() {
               {isAdanTheme ? (
                 <>
                   <Disc3 size={9} className="text-amber-400 animate-spin" />
-                  <span>Karan Aujla • Audio Only</span>
+                  <span>Karan Aujla • Looping</span>
                 </>
               ) : (
                 <>

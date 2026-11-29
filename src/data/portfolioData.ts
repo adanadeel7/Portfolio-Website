@@ -2,7 +2,7 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  category: 'Full-Stack' | 'Real-time' | 'AI & DevOps' | 'Web Apps';
+  category: 'Systems & Real-time' | 'Full-Stack' | 'Real-time' | 'AI & DevOps' | 'Web Apps';
   description: string;
   longDescription: string;
   tags: string[];
@@ -80,6 +80,33 @@ export const EXPERIENCE: ExperienceItem[] = [
 ];
 
 export const PROJECTS: Project[] = [
+  {
+    id: "framecast",
+    title: "FrameCast",
+    subtitle: "Real-Time Adobe Premiere Pro LAN Streamer & Remote Controller",
+    category: "Systems & Real-time",
+    description: "Scan a QR code in Premiere Pro to stream your live timeline & stereo audio to any phone browser over local Wi-Fi with sub-frame latency and remote timeline scrubbing.",
+    longDescription: "FrameCast enables video editors and directors to scan a QR code inside Adobe Premiere Pro and immediately stream the active timeline and stereo audio to any mobile browser over local Wi-Fi—no native mobile app installation required. Architected with a dual-lane topology: a high-throughput binary media pipeline (Adobe Mercury Transmit C++ SDK / SRT -> FFmpeg -> Node.js raw WebSocket -> MPEG-TS/JSMpeg in mobile browser) and a bi-directional Socket.IO control lane for remote playback, frame scrubbing (+/-1 frame), marker placement, and a live timecode HUD.",
+    tags: ["C++", "Node.js", "WebSockets", "Socket.IO", "FFmpeg", "Adobe UXP", "TypeScript", "JSMpeg"],
+    features: [
+      "Sub-frame latency live timeline video & stereo audio streaming over LAN using MPEG-TS + JSMpeg.",
+      "Instant pairing via Adobe UXP panel QR code protected by per-session 128-bit bcryptjs tokens.",
+      "Mobile remote timeline controls (Play/Pause, +/-1 Frame scrub, +Marker, live timecode HUD).",
+      "Social media safe zones (16:9, 9:16, 1:1) and 3-mode zoom cycle for YouTube and vertical Shorts/Reels.",
+      "Dual-lane systems architecture: raw WebSockets for binary media + Socket.IO for control commands.",
+      "Native C++ Premiere Pro Transmit SDK plugin (PrSDKTransmit.h) with high-performance memory pipes.",
+    ],
+    architecture: [
+      "Premiere Pro Transmit C++ Plugin -> FFmpeg (SRT listener) -> POST /ingest -> Node.js (ws /stream) -> Phone Browser (JSMpeg).",
+      "Premiere Pro UXP Panel <-> Node.js <-> Mobile Phone Browser over Socket.IO control lane.",
+      "Hardened LAN security: loopback-only ingest/control endpoints, strict CORS, and backpressure protection.",
+    ],
+    metrics: "Sub-Frame LAN Video Pipeline",
+    githubUrl: "https://github.com/adanadeel7/FrameCast",
+    liveUrl: "https://framecast.adancodes.dev",
+    featured: true,
+    color: "#F59E0B",
+  },
   {
     id: "hypercode",
     title: "HyperCode",
@@ -276,6 +303,7 @@ export const TERMINAL_COMMANDS: Record<string, string | string[]> = {
     "Focus: Real-time WebSockets, distributed systems, and containerized architectures.",
   ],
   projects: [
+    "• FrameCast: Real-Time Adobe Premiere Pro LAN Streamer & Remote Controller (C++, WebSockets, FFmpeg).",
     "• HyperCode: Real-Time Collaborative Workspace with operational transformation & Docker sandboxing.",
     "• Question Bank: Topic-by-topic Cambridge exam repository envisioned as 'Duolingo for A-Levels'.",
     "• Equinox: Freelance invoicing & automated PDF billing generation tool.",

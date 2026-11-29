@@ -15,6 +15,7 @@ import {
   FileText,
   ExternalLink,
   Github,
+  Crown,
 } from "lucide-react";
 
 interface StitchAIConsoleProps {
@@ -149,21 +150,25 @@ export default function StitchAIConsole({
       label: "Work",
       icon: <Briefcase size={13} />,
       query: "Show me all of Adan's featured projects and work",
-      answer: `Here are all 5 of Adan's core engineering projects:
+      answer: `Here are Adan's core engineering projects:
 
-1. HyperCode — Real-time collaborative code editor with live cursor sync & multi-language execution.
-2. Equinox — Freelance invoicing tool & automated billing SaaS for freelancers.
-3. CraveReels — Short-video culinary discovery app with vertical feed & interactive recipe overlays.
-4. EduPulse LMS — Student learning management portal with role-based auth & PostgreSQL records.
-5. Question Bank — Centralized academic & exam repository for course question management & practice.`,
+1. FrameCast — Real-time Adobe Premiere Pro LAN streamer & remote controller (C++, WebSockets, FFmpeg).
+2. HyperCode — In-browser live multi-language code runner with live preview & Docker containerization.
+3. Equinox — Automated freelance invoicing & client billing SaaS with server-side PDF compilation.
+4. CraveReels — Short-video culinary discovery platform with vertical feed & interactive recipe overlays.
+5. Question Bank — Duolingo-style Cambridge exam repository for topic-by-topic practice.
+6. EduPulse LMS — Student learning management portal with role-based auth & PostgreSQL relational schemas.`,
       badges: [
+        "FrameCast",
         "HyperCode",
         "Equinox",
         "CraveReels",
-        "EduPulse LMS",
         "Question Bank",
+        "EduPulse LMS",
       ],
       links: [
+        { label: "FrameCast (GitHub)", href: "https://github.com/adanadeel7/FrameCast" },
+        { label: "FrameCast (Site)", href: "https://framecast.adancodes.dev" },
         { label: "HyperCode (Live)", href: "https://hyper-code.vercel.app/" },
         { label: "Equinox (Live)", href: "https://saas-app-ekj6.onrender.com/" },
         { label: "Question Bank (GitHub)", href: "https://github.com/adanadeel7/Question-Bank" },
@@ -241,6 +246,21 @@ Rather than sticking to basic tutorials, Adan learns by tackling real engineerin
   ];
 
   const DEEP_DIVE_QUESTIONS = [
+    {
+      question: "How does FrameCast achieve sub-frame latency live streaming from Premiere Pro?",
+      shortLabel: "FrameCast Architecture",
+      icon: <Code2 size={13} />,
+      answer: `FrameCast achieves sub-frame latency live streaming using a dual-lane systems architecture:
+
+1. High-Throughput Media Lane: Timeline frames and audio from Adobe Premiere Pro are extracted via Mercury Transmit (or native C++ Transmit SDK plugin) and piped via FFmpeg SRT to an ingest endpoint, broadcasting MPEG-TS chunks over raw WebSockets (/stream) directly to mobile browsers decoding with JSMpeg (zero mobile app install needed).
+2. Bi-Directional Socket.IO Control Lane: A separate WebSocket channel allows remote timeline scrubbing (Play/Pause, +/-1 Frame scrub, +Marker) and synchronizes sequence timecode in real-time.
+3. Hardened LAN Pairing: Connections are authorized by scanning a QR code in Premiere's UXP panel containing a 128-bit session token authenticated via bcryptjs with loopback-only ingest security.`,
+      badges: ["C++ SDK", "FFmpeg SRT", "Raw WebSockets", "JSMpeg", "Socket.IO", "Adobe UXP"],
+      links: [
+        { label: "FrameCast Repository", href: "https://github.com/adanadeel7/FrameCast" },
+        { label: "Live Landing Page", href: "https://framecast.adancodes.dev" },
+      ],
+    },
     {
       question: "Why did Adan choose WebSockets for HyperCode instead of polling?",
       shortLabel: "WebSockets vs Polling",
@@ -550,19 +570,36 @@ Key engineering highlights of Equinox:
         </p>
       </section>
 
-      {/* Engineering Console Card in Refined Obsidian/Zinc */}
+      {/* Engineering Console Card in Refined Obsidian/Zinc or Signature Adan Gold */}
       <section className="w-full max-w-3xl" data-purpose="interactive-chat-card">
         <div
           className={`relative w-full rounded-2xl sm:rounded-3xl backdrop-blur-2xl transition-all duration-300 overflow-hidden flex flex-col min-h-[380px] sm:min-h-[420px] ${
-            isDark
+            isAdan
+              ? "bg-[#0b0906]/95 border border-amber-500/40 shadow-[0_0_35px_rgba(245,158,11,0.18)] ring-1 ring-amber-400/25 text-amber-100"
+              : isDark
               ? "bg-[#121215]/95 border border-zinc-800/80 shadow-2xl ring-1 ring-white/5 text-zinc-100"
               : "bg-white/95 border border-zinc-200 shadow-xl ring-1 ring-black/5 text-zinc-800"
           }`}
         >
+          {/* Adan's Signature Theme Header Bar (matching the video player header style) */}
+          {isAdan && (
+            <div className="relative z-10 flex items-center justify-between px-4 py-2 bg-gradient-to-r from-amber-950 via-zinc-950 to-amber-950 border-b border-amber-500/35 text-amber-300 text-xs font-mono">
+              <span className="flex items-center gap-2 font-bold tracking-wide">
+                <Crown size={13} className="text-amber-400 animate-pulse" />
+                <span>ADAN&apos;S SIGNATURE CONSOLE • 52 BARS MODE</span>
+              </span>
+              <span className="text-[10px] text-amber-300 font-mono px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 uppercase">
+                ACTIVE
+              </span>
+            </div>
+          )}
+
           {/* Subtle radial spotlight inside the card */}
           <div
             className={`absolute inset-0 pointer-events-none ${
-              isDark
+              isAdan
+                ? "bg-[radial-gradient(ellipse_at_top,_rgba(245,158,11,0.06),transparent_65%)]"
+                : isDark
                 ? "bg-[radial-gradient(ellipse_at_top,_rgba(255,255,255,0.03),transparent_65%)]"
                 : "bg-[radial-gradient(ellipse_at_top,_rgba(0,0,0,0.02),transparent_65%)]"
             }`}
@@ -722,9 +759,13 @@ Key engineering highlights of Equinox:
                         : "cursor-pointer active:scale-95"
                     } ${
                       !isTyping && isActive
-                        ? isDark
+                        ? isAdan
+                          ? "bg-gradient-to-r from-amber-400 to-yellow-500 text-zinc-950 font-bold border border-amber-300 shadow-md shadow-amber-500/20"
+                          : isDark
                           ? "bg-zinc-100 text-zinc-900 border border-white shadow-md"
                           : "bg-zinc-900 text-white border border-zinc-900 shadow-md"
+                        : !isTyping && isAdan
+                        ? "bg-amber-950/30 hover:bg-amber-900/40 text-amber-300 hover:text-amber-100 border border-amber-500/30 hover:border-amber-400/50"
                         : !isTyping && isDark
                         ? "bg-zinc-900/60 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 hover:border-zinc-700"
                         : !isTyping
@@ -762,7 +803,9 @@ Key engineering highlights of Equinox:
                   className={`w-full pl-4 sm:pl-5 pr-10 sm:pr-12 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm md:text-base outline-none transition-all duration-200 shadow-inner ${
                     isTyping ? "opacity-50 cursor-not-allowed" : ""
                   } ${
-                    isDark
+                    isAdan
+                      ? "bg-[#141008] hover:bg-[#1a140a] focus:bg-[#141008] text-amber-100 placeholder-amber-400/40 border border-amber-500/40 focus:border-amber-400 focus:ring-1 focus:ring-amber-400/50"
+                      : isDark
                       ? "bg-zinc-950/80 hover:bg-zinc-950 focus:bg-zinc-950 text-zinc-100 placeholder-zinc-500 border border-zinc-800 focus:border-zinc-600 focus:ring-1 focus:ring-zinc-600"
                       : "bg-white hover:bg-zinc-50 focus:bg-white text-zinc-900 placeholder-zinc-400 border border-zinc-300 focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
                   }`}
@@ -776,7 +819,9 @@ Key engineering highlights of Equinox:
                       ? "opacity-30 cursor-not-allowed pointer-events-none"
                       : "cursor-pointer"
                   } ${
-                    isDark
+                    isAdan
+                      ? "bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-zinc-950 font-bold shadow-md shadow-amber-500/30"
+                      : isDark
                       ? "bg-zinc-100 hover:bg-white text-zinc-900"
                       : "bg-zinc-900 hover:bg-black text-white"
                   }`}
