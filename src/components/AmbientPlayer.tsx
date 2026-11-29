@@ -13,11 +13,38 @@ export default function AmbientPlayer() {
   const [volume, setVolume] = useState(0.5);
   const [isExpanded, setIsExpanded] = useState(false);
 
+  // Sync state to refs for asynchronous event handlers
+  const isPlayingRef = useRef(isPlaying);
+  isPlayingRef.current = isPlaying;
+  const isAdanThemeRef = useRef(isAdanTheme);
+  isAdanThemeRef.current = isAdanTheme;
+  const volumeRef = useRef(volume);
+  volumeRef.current = volume;
+  const isMutedRef = useRef(isMuted);
+  isMutedRef.current = isMuted;
+
   // Web Audio refs for Generative Ambient Lofi
   const audioCtxRef = useRef<AudioContext | null>(null);
   const masterGainRef = useRef<GainNode | null>(null);
   const chordTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // YouTube IFrame refs
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const isYtReadyRef = useRef(false);
+
+  // Send command to YouTube iframe via postMessage
+  const sendYouTubeCommand = useCallback((func: string, args: unknown[] = []) => {
+    try {
+      if (iframeRef.current && iframeRef.current.contentWindow) {
+        iframeRef.current.contentWindow.postMessage(
+          JSON.stringify({ event: "command", func, args }),
+          "*"
+        );
+      }
+    } catch {
+      // ignore cross-origin transmission issues
+    }
+  }, []);
 
   // Stop generative ambient audio
   const stopAmbientAudio = useCallback(() => {
@@ -27,7 +54,7 @@ export default function AmbientPlayer() {
     }
     if (audioCtxRef.current && masterGainRef.current) {
       try {
-        masterGainRef.current.gain.setTargetAtTime(0, audioCtxRef.current.currentTime, 0.2);
+        masterGainRef.current.gain.setTargetAtTime(0, audioCtxRef.current.currentTime, 0.15);
       } catch {
         // audio context could be closed
       }
@@ -78,23 +105,26 @@ export default function AmbientPlayer() {
 
     if (chordTimerRef.current) clearInterval(chordTimerRef.current);
     chordTimerRef.current = setInterval(() => {
-      if (audioCtxRef.current && masterGainRef.current) {
+      if (audioCtxRef.current && masterGainRef.current && audioCtxRef.current.state === "running") {
         playChord(audioCtxRef.current, masterGainRef.current, chordFrequencies[chordIndexRef.current]);
         chordIndexRef.current = (chordIndexRef.current + 1) % chordFrequencies.length;
       }
     }, 6000);
   }, [playChord]);
 
+  // Start or resume ambient Web Audio safely inside user gesture
   const startAmbientAudio = useCallback(async () => {
     try {
       const AudioCtx =
         window.AudioContext ||
         (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
 
+      if (!AudioCtx) return;
+
       if (!audioCtxRef.current) {
         const ctx = new AudioCtx();
         const masterGain = ctx.createGain();
-        masterGain.gain.setValueAtTime(isMuted ? 0 : volume, ctx.currentTime);
+        masterGain.gain.setValueAtTime(isMutedRef.current ? 0 : volumeRef.current, ctx.currentTime);
         masterGain.connect(ctx.destination);
 
         audioCtxRef.current = ctx;
@@ -105,42 +135,37 @@ export default function AmbientPlayer() {
         await audioCtxRef.current.resume();
       }
 
-      startAmbientLoop();
-      setIsPlaying(true);
+      if (audioCtxRef.current.state === "running") {
+        startAmbientLoop();
+        setIsPlaying(true);
+      }
     } catch (err) {
-      console.warn("Audio autoplay blocked by browser policy until user interaction:", err);
+      console.warn("AudioContext requires user gesture to start:", err);
     }
-  }, [isMuted, volume, startAmbientLoop]);
+  }, [startAmbientLoop]);
 
   // Master Play Trigger
   const playTrack = useCallback(() => {
-    if (isAdanTheme) {
+    if (isAdanThemeRef.current) {
       stopAmbientAudio();
+      sendYouTubeCommand("unMute");
+      sendYouTubeCommand("setVolume", [volumeRef.current * 100]);
+      sendYouTubeCommand("playVideo");
       setIsPlaying(true);
-      if (iframeRef.current && iframeRef.current.contentWindow) {
-        iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({ event: "command", func: "playVideo", args: [] }),
-          "*"
-        );
-      }
     } else {
+      sendYouTubeCommand("pauseVideo");
       startAmbientAudio();
     }
-  }, [isAdanTheme, stopAmbientAudio, startAmbientAudio]);
+  }, [sendYouTubeCommand, startAmbientAudio, stopAmbientAudio]);
 
   // Master Pause Trigger
   const pauseTrack = useCallback(() => {
     stopAmbientAudio();
+    sendYouTubeCommand("pauseVideo");
     setIsPlaying(false);
-    if (iframeRef.current && iframeRef.current.contentWindow) {
-      iframeRef.current.contentWindow.postMessage(
-        JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
-        "*"
-      );
-    }
-  }, [stopAmbientAudio]);
+  }, [sendYouTubeCommand, stopAmbientAudio]);
 
-  // Toggle Play / Pause
+  // Toggle Play / Pause from Dock Button (this click is always a valid user gesture)
   const togglePlay = () => {
     if (isPlaying) {
       pauseTrack();
@@ -153,73 +178,87 @@ export default function AmbientPlayer() {
   useEffect(() => {
     if (isAdanTheme) {
       stopAmbientAudio();
-      setIsPlaying(true);
+      if (isPlayingRef.current) {
+        sendYouTubeCommand("unMute");
+        sendYouTubeCommand("setVolume", [volumeRef.current * 100]);
+        sendYouTubeCommand("playVideo");
+      }
     } else {
-      if (isPlaying) {
+      sendYouTubeCommand("pauseVideo");
+      if (isPlayingRef.current) {
         startAmbientAudio();
       }
     }
-  }, [isAdanTheme, isPlaying, startAmbientAudio, stopAmbientAudio]);
+  }, [isAdanTheme, sendYouTubeCommand, startAmbientAudio, stopAmbientAudio]);
 
-  // Handle YouTube loop & messages to ensure continuous replay
+  // Listen for YouTube iframe events to handle Ready and Infinite Looping
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
       try {
         const data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
-        // YT state 0 is ENDED -> auto seek to 0 and play again
-        if (data && (data.event === "onStateChange" && data.info === 0)) {
-          if (iframeRef.current && iframeRef.current.contentWindow) {
-            iframeRef.current.contentWindow.postMessage(
-              JSON.stringify({ event: "command", func: "seekTo", args: [0, true] }),
-              "*"
-            );
-            iframeRef.current.contentWindow.postMessage(
-              JSON.stringify({ event: "command", func: "playVideo", args: [] }),
-              "*"
-            );
+        if (!data) return;
+
+        // Player ready event
+        if (data.event === "onReady" || data.infoDelivery?.playerState) {
+          isYtReadyRef.current = true;
+          if (isPlayingRef.current && isAdanThemeRef.current) {
+            sendYouTubeCommand("unMute");
+            sendYouTubeCommand("setVolume", [volumeRef.current * 100]);
+            sendYouTubeCommand("playVideo");
           }
         }
+
+        // Loop trigger on track ENDED (state: 0)
+        const playerState = data.info?.playerState ?? (data.event === "onStateChange" ? data.info : undefined);
+        if (playerState === 0) {
+          sendYouTubeCommand("seekTo", [0, true]);
+          sendYouTubeCommand("playVideo");
+        }
       } catch {
-        // non-JSON message, ignore
+        // non-JSON message from other extensions or iframes, ignore safely
       }
     };
 
     window.addEventListener("message", handleMessage);
     return () => window.removeEventListener("message", handleMessage);
-  }, []);
+  }, [sendYouTubeCommand]);
 
-  // Autoplay on first user interaction anywhere on the website
+  // Clean, policy-compliant user gesture listener
+  // Listens ONLY for actual user gestures (pointerdown, click, keydown, touchend) — never scroll!
   useEffect(() => {
-    let triggered = false;
+    let handled = false;
 
-    const handleFirstInteraction = () => {
-      if (triggered) return;
-      triggered = true;
-      playTrack();
+    const handleFirstGesture = () => {
+      if (handled) return;
+      handled = true;
 
-      window.removeEventListener("click", handleFirstInteraction);
-      window.removeEventListener("pointerdown", handleFirstInteraction);
-      window.removeEventListener("keydown", handleFirstInteraction);
-      window.removeEventListener("scroll", handleFirstInteraction);
-      window.removeEventListener("touchstart", handleFirstInteraction);
+      // On first real user interaction, resume/play audio
+      if (isAdanThemeRef.current) {
+        sendYouTubeCommand("unMute");
+        sendYouTubeCommand("setVolume", [volumeRef.current * 100]);
+        sendYouTubeCommand("playVideo");
+        setIsPlaying(true);
+      } else {
+        startAmbientAudio();
+      }
+
+      removeListeners();
     };
 
-    window.addEventListener("click", handleFirstInteraction, { once: true });
-    window.addEventListener("pointerdown", handleFirstInteraction, { once: true });
-    window.addEventListener("keydown", handleFirstInteraction, { once: true });
-    window.addEventListener("scroll", handleFirstInteraction, { once: true });
-    window.addEventListener("touchstart", handleFirstInteraction, { once: true });
-
-    playTrack();
-
-    return () => {
-      window.removeEventListener("click", handleFirstInteraction);
-      window.removeEventListener("pointerdown", handleFirstInteraction);
-      window.removeEventListener("keydown", handleFirstInteraction);
-      window.removeEventListener("scroll", handleFirstInteraction);
-      window.removeEventListener("touchstart", handleFirstInteraction);
+    const removeListeners = () => {
+      window.removeEventListener("pointerdown", handleFirstGesture);
+      window.removeEventListener("click", handleFirstGesture);
+      window.removeEventListener("keydown", handleFirstGesture);
+      window.removeEventListener("touchend", handleFirstGesture);
     };
-  }, [playTrack]);
+
+    window.addEventListener("pointerdown", handleFirstGesture, { once: true, passive: true });
+    window.addEventListener("click", handleFirstGesture, { once: true, passive: true });
+    window.addEventListener("keydown", handleFirstGesture, { once: true, passive: true });
+    window.addEventListener("touchend", handleFirstGesture, { once: true, passive: true });
+
+    return () => removeListeners();
+  }, [sendYouTubeCommand, startAmbientAudio]);
 
   // Toggle Mute
   const toggleMute = () => {
@@ -227,18 +266,13 @@ export default function AmbientPlayer() {
     setIsMuted(nextMuted);
 
     if (isAdanTheme) {
-      if (iframeRef.current && iframeRef.current.contentWindow) {
-        iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({ event: "command", func: nextMuted ? "mute" : "unMute", args: [] }),
-          "*"
-        );
-      }
+      sendYouTubeCommand(nextMuted ? "mute" : "unMute");
     } else {
       if (masterGainRef.current && audioCtxRef.current) {
         masterGainRef.current.gain.setTargetAtTime(
           nextMuted ? 0 : volume,
           audioCtxRef.current.currentTime,
-          0.1
+          0.05
         );
       }
     }
@@ -251,15 +285,11 @@ export default function AmbientPlayer() {
     if (isMuted) setIsMuted(false);
 
     if (isAdanTheme) {
-      if (iframeRef.current && iframeRef.current.contentWindow) {
-        iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({ event: "command", func: "setVolume", args: [val * 100] }),
-          "*"
-        );
-      }
+      sendYouTubeCommand("unMute");
+      sendYouTubeCommand("setVolume", [val * 100]);
     } else {
       if (masterGainRef.current && audioCtxRef.current) {
-        masterGainRef.current.gain.setTargetAtTime(val, audioCtxRef.current.currentTime, 0.1);
+        masterGainRef.current.gain.setTargetAtTime(val, audioCtxRef.current.currentTime, 0.05);
       }
     }
   };
@@ -276,20 +306,28 @@ export default function AmbientPlayer() {
 
   return (
     <div className="fixed bottom-5 right-5 z-40 select-none flex flex-col items-end gap-2">
-      {/* Hidden background audio stream for 52 Bars by Karan Aujla (Looping Continuous Audio-Only) */}
-      {isAdanTheme && (
-        <div className="hidden" aria-hidden="true">
-          <iframe
-            ref={iframeRef}
-            src={`https://www.youtube-nocookie.com/embed/4DfVxVeqk2o?enablejsapi=1&autoplay=${
-              isPlaying ? 1 : 0
-            }&mute=${isMuted ? 1 : 0}&playsinline=1&loop=1&playlist=4DfVxVeqk2o`}
-            title="52 Bars Looping Audio Stream"
-          />
-        </div>
-      )}
+      {/* 
+        Audio-Only YouTube Stream for Adan's Theme (52 Bars by Karan Aujla):
+        Mounted off-screen with allow="autoplay; encrypted-media" so the browser
+        media pipeline is active without any visual video or popups on screen.
+      */}
+      <div
+        className="fixed -top-[9999px] -left-[9999px] w-12 h-12 opacity-0 pointer-events-none select-none overflow-hidden"
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        <iframe
+          ref={iframeRef}
+          src="https://www.youtube.com/embed/4DfVxVeqk2o?enablejsapi=1&version=3&playsinline=1&controls=0&disablekb=1&fs=0&rel=0&loop=1&playlist=4DfVxVeqk2o"
+          title="Adan's Theme Audio Stream - 52 Bars by Karan Aujla"
+          allow="autoplay; encrypted-media"
+          referrerPolicy="strict-origin-when-cross-origin"
+          className="w-12 h-12"
+          tabIndex={-1}
+        />
+      </div>
 
-      {/* Signature Adan's Theme Header Mini-Bar above the dock (like the video player header) */}
+      {/* Signature Adan's Theme Header Mini-Bar above the dock */}
       {isAdanTheme && (
         <div className="flex items-center justify-between gap-2.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-950 via-zinc-950 to-amber-950 border border-amber-500/40 text-amber-300 text-[10px] font-mono shadow-[0_0_15px_rgba(245,158,11,0.25)] animate-in slide-in-from-bottom-2 duration-300">
           <span className="flex items-center gap-1.5 font-bold">
@@ -327,7 +365,7 @@ export default function AmbientPlayer() {
             isPlaying
               ? "Pause Audio"
               : isAdanTheme
-              ? "Play 52 Bars by Karan Aujla (Looping)"
+              ? "Play 52 Bars by Karan Aujla (Looping Audio)"
               : "Play Generative Ambient Lofi"
           }
           aria-label={isPlaying ? "Pause Music" : "Play Music"}
