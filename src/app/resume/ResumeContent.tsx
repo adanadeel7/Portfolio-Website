@@ -4,7 +4,7 @@ import React from "react";
 import StitchNavbar from "@/components/StitchNavbar";
 import { useTheme } from "@/context/ThemeContext";
 import { PERSONAL_INFO, EXPERIENCE, PROJECTS, TECH_SKILLS } from "@/data/portfolioData";
-import { FileText, Download, Mail, GraduationCap, Briefcase, Code2, Terminal, Crown } from "lucide-react";
+import { FileText, Download, Mail, GraduationCap, Briefcase, Code2, Terminal } from "lucide-react";
 
 export default function ResumeContent() {
   const { theme } = useTheme();
@@ -44,19 +44,6 @@ export default function ResumeContent() {
       <StitchNavbar />
 
       <main className="relative z-10 flex-1 max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-20 w-full space-y-10">
-        {/* Adan's Theme Signature Section Banner */}
-        {isAdan && (
-          <div className="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-950 via-zinc-950 to-amber-950 border border-amber-500/40 text-amber-300 text-xs font-mono mb-4 shadow-[0_0_20px_rgba(245,158,11,0.18)] animate-in slide-in-from-top-2 duration-300">
-            <span className="flex items-center gap-2 font-bold tracking-wide">
-              <Crown size={14} className="text-amber-400 animate-pulse" />
-              <span>OFFICIAL DOSSIER • ADAN ADEEL [CLASS OF 2029]</span>
-            </span>
-            <span className="text-[10px] text-amber-300 font-mono px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 uppercase">
-              VERIFIED
-            </span>
-          </div>
-        )}
-
         {/* Header Section */}
         <div className="text-center">
           <div
@@ -127,17 +114,6 @@ export default function ResumeContent() {
               : "bg-white/85 border-zinc-200 shadow-xl"
           }`}
         >
-          {/* Adan signature badge inside card */}
-          {isAdan && (
-            <div className="flex items-center justify-between px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-950/90 via-zinc-900 to-amber-950/90 border border-amber-500/30 text-amber-400 text-[11px] font-mono">
-              <span className="flex items-center gap-1.5 font-semibold">
-                <Crown size={12} className="text-amber-400" />
-                <span>VERIFIED APPLICANT CREDENTIALS • ADAN ADEEL</span>
-              </span>
-              <span className="text-[10px] text-amber-300 font-mono">2025–2029</span>
-            </div>
-          )}
-
           {/* Header Summary */}
           <div className="border-b border-zinc-800 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>

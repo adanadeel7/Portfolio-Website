@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import StitchNavbar from "@/components/StitchNavbar";
 import { useTheme } from "@/context/ThemeContext";
 import { PROJECTS } from "@/data/portfolioData";
-import { ExternalLink, Github, Code2, CheckCircle2, Crown } from "lucide-react";
+import { ExternalLink, Github, Code2, CheckCircle2 } from "lucide-react";
 
 export default function WorkContent() {
   const { theme } = useTheme();
@@ -52,19 +52,6 @@ export default function WorkContent() {
       <StitchNavbar />
 
       <main className="relative z-10 flex-1 max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 w-full">
-        {/* Adan's Theme Signature Section Banner (like the video player header) */}
-        {isAdan && (
-          <div className="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-950 via-zinc-950 to-amber-950 border border-amber-500/40 text-amber-300 text-xs font-mono mb-8 shadow-[0_0_20px_rgba(245,158,11,0.18)] animate-in slide-in-from-top-2 duration-300">
-            <span className="flex items-center gap-2 font-bold tracking-wide">
-              <Crown size={14} className="text-amber-400 animate-pulse" />
-              <span>ADAN&apos;S SIGNATURE SHOWCASE • SYSTEMS &amp; REAL-TIME WORK</span>
-            </span>
-            <span className="text-[10px] text-amber-300 font-mono px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 uppercase">
-              FEATURED
-            </span>
-          </div>
-        )}
-
         {/* Header Section */}
         <div className="text-center mb-10">
           <div
@@ -134,19 +121,6 @@ export default function WorkContent() {
               }`}
             >
               <div>
-                {/* Signature Adan Theme Header Bar over each project card */}
-                {isAdan && (
-                  <div className="flex items-center justify-between px-4 py-1.5 -mt-6 sm:-mt-7 -mx-6 sm:-mx-7 mb-4 bg-gradient-to-r from-amber-950 via-zinc-950 to-amber-950 border-b border-amber-500/35 text-amber-300 text-[11px] font-mono">
-                    <span className="flex items-center gap-1.5 font-bold">
-                      <Crown size={12} className="text-amber-400" />
-                      <span>{project.title} • Signature Project</span>
-                    </span>
-                    <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">
-                      {project.category}
-                    </span>
-                  </div>
-                )}
-
                 <div className="flex items-center justify-between mb-3">
                   <span
                     className={`text-[11px] font-mono uppercase px-2.5 py-0.5 rounded-full ${

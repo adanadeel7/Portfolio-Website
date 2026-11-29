@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Play, Pause, Volume2, VolumeX, Sparkles, Disc3, Crown, Repeat } from "lucide-react";
+import { Play, Pause, Volume2, VolumeX, Sparkles, Disc3 } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
 
 export default function AmbientPlayer() {
@@ -326,20 +326,6 @@ export default function AmbientPlayer() {
           tabIndex={-1}
         />
       </div>
-
-      {/* Signature Adan's Theme Header Mini-Bar above the dock */}
-      {isAdanTheme && (
-        <div className="flex items-center justify-between gap-2.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-950 via-zinc-950 to-amber-950 border border-amber-500/40 text-amber-300 text-[10px] font-mono shadow-[0_0_15px_rgba(245,158,11,0.25)] animate-in slide-in-from-bottom-2 duration-300">
-          <span className="flex items-center gap-1.5 font-bold">
-            <Crown size={11} className="text-amber-400 animate-pulse" />
-            <span>52 BARS • KARAN AUJLA</span>
-          </span>
-          <span className="inline-flex items-center gap-1 text-[9px] uppercase font-mono px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
-            <Repeat size={9} className="animate-spin text-amber-400" />
-            <span>Loop ON</span>
-          </span>
-        </div>
-      )}
 
       {/* Main Floating Audio Dock Pill */}
       <div

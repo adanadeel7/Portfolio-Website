@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import StitchNavbar from "@/components/StitchNavbar";
 import { useTheme } from "@/context/ThemeContext";
 import { TECH_SKILLS } from "@/data/portfolioData";
-import { Code2, Crown } from "lucide-react";
+import { Code2 } from "lucide-react";
 
 export default function SkillsContent() {
   const { theme } = useTheme();
@@ -51,19 +51,6 @@ export default function SkillsContent() {
       <StitchNavbar />
 
       <main className="relative z-10 flex-1 max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 w-full">
-        {/* Adan's Theme Signature Section Banner */}
-        {isAdan && (
-          <div className="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-950 via-zinc-950 to-amber-950 border border-amber-500/40 text-amber-300 text-xs font-mono mb-8 shadow-[0_0_20px_rgba(245,158,11,0.18)] animate-in slide-in-from-top-2 duration-300">
-            <span className="flex items-center gap-2 font-bold tracking-wide">
-              <Crown size={14} className="text-amber-400 animate-pulse" />
-              <span>ADAN&apos;S SIGNATURE SHOWCASE • TECHNICAL COMPETENCIES</span>
-            </span>
-            <span className="text-[10px] text-amber-300 font-mono px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 uppercase">
-              PROFICIENT
-            </span>
-          </div>
-        )}
-
         {/* Header Section */}
         <div className="text-center mb-10">
           <div
@@ -132,16 +119,6 @@ export default function SkillsContent() {
                   : "bg-white/90 border-zinc-200 hover:border-zinc-300 shadow-md"
               }`}
             >
-              {isAdan && (
-                <div className="flex items-center justify-between px-3 py-1 -mt-5 sm:-mt-6 -mx-5 sm:-mx-6 mb-3 bg-gradient-to-r from-amber-950 via-zinc-950 to-amber-950 border-b border-amber-500/30 text-amber-300 text-[10px] font-mono">
-                  <span className="flex items-center gap-1 font-bold">
-                    <Crown size={11} className="text-amber-400" />
-                    <span>{skill.category}</span>
-                  </span>
-                  <span className="text-amber-400 font-mono font-semibold">{skill.level}%</span>
-                </div>
-              )}
-
               <div className="flex items-center justify-between mb-2">
                 <span
                   className={`text-base font-bold ${
@@ -150,11 +127,9 @@ export default function SkillsContent() {
                 >
                   {skill.name}
                 </span>
-                {!isAdan && (
-                  <span className="text-xs font-mono text-zinc-400">
-                    {skill.level}%
-                  </span>
-                )}
+                <span className={`text-xs font-mono ${isAdan ? "text-amber-400" : "text-zinc-400"}`}>
+                  {skill.level}%
+                </span>
               </div>
 
               {/* Progress Bar */}

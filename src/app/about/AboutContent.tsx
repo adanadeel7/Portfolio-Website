@@ -4,7 +4,7 @@ import React from "react";
 import StitchNavbar from "@/components/StitchNavbar";
 import { useTheme } from "@/context/ThemeContext";
 import { PERSONAL_INFO, EXPERIENCE } from "@/data/portfolioData";
-import { User, MapPin, GraduationCap, Briefcase, Mail, Github, Linkedin, Twitter, Award, Crown } from "lucide-react";
+import { User, MapPin, GraduationCap, Briefcase, Mail, Github, Linkedin, Twitter, Award } from "lucide-react";
 
 export default function AboutContent() {
   const { theme } = useTheme();
@@ -123,19 +123,6 @@ export default function AboutContent() {
               : "bg-white/95 border-zinc-200 shadow-xl text-zinc-700"
           }`}
         >
-          {/* Adan's Signature Theme Header Bar */}
-          {isAdan && (
-            <div className="flex items-center justify-between px-4 py-2 -mt-7 sm:-mt-9 -mx-7 sm:-mx-9 mb-6 bg-gradient-to-r from-amber-950 via-zinc-950 to-amber-950 border-b border-amber-500/35 text-amber-300 text-xs font-mono rounded-t-3xl">
-              <span className="flex items-center gap-2 font-bold tracking-wide">
-                <Crown size={13} className="text-amber-400 animate-pulse" />
-                <span>ADAN&apos;S DOSSIER • FOUNDER &amp; BUILDER PROFILE</span>
-              </span>
-              <span className="text-[10px] text-amber-300 font-mono px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 uppercase">
-                CLASS OF 2029
-              </span>
-            </div>
-          )}
-
           <h2
             className={`text-xl font-bold tracking-tight mb-4 ${
               isDark ? "text-white" : "text-zinc-900"
